@@ -1,6 +1,6 @@
 ## What and why
 
-<!-- One or two sentences. Link the spec section or backlog item. -->
+<!-- One or two sentences. Link the spec section or issue. -->
 
 ## Module
 - [ ] Encroachment
