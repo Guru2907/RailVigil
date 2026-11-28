@@ -7,6 +7,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.143-009688)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 ![PostgreSQL + PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Railway land in India is lost slowly to shacks, dumped material and overgrowth, while people, vehicles and animals enter the track itself for a few seconds at a time. The first problem needs a register of places an officer can work through; the second needs a quick alert with a saved frame. RailVigil handles both, in two separate modules that share one platform.
 
@@ -26,6 +27,7 @@ Every result is a **potential** encroachment or intrusion for an officer to revi
 - [Project structure](#project-structure)
 - [Documentation](#documentation)
 - [Team](#team)
+- [License](#license)
 
 ## Features
 
@@ -221,3 +223,7 @@ Guide: **Ms. Impa B H**, Assistant Professor, Presidency University.
 
 ### Acknowledgements
 Photographs from contributors to Wikimedia Commons, Mapillary, Flickr, Pixabay and the TACO dataset, used under their open licences; [`datasets/manifest.csv`](datasets/manifest.csv) records the author, source and licence of each one. Map data © OpenStreetMap contributors, railway layer © OpenRailwayMap, basemap © Esri.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Photographs in the dataset keep their own licences, recorded per file in [`datasets/manifest.csv`](datasets/manifest.csv); the Ultralytics YOLOv8 library and its weights, which RailVigil depends on, are licensed under AGPL-3.0, so a deployment of the whole application also follows those terms (this repository's source is public).
