@@ -59,11 +59,13 @@ ID_MERGE_MIN_IOU = float(os.getenv("ID_MERGE_MIN_IOU", "0.3"))
 # Final value must be justified in docs/EVALUATION.md results log.
 FRAME_SAMPLE_INTERVAL = int(os.getenv("FRAME_SAMPLE_INTERVAL", "3"))
 
-# Confirmation dwell (candidate, default 0.6 s). An object must stay inside
-# the zone for at least this many SECONDS of video time before it's
-# confirmed (anti-flicker). Measured in seconds — NOT sampled frames.
-# Paper draft mentions ~3 s; do not adopt until a measured eval run supports it.
-CONFIRM_DWELL_SEC = float(os.getenv("CONFIRM_DWELL_SEC", "0.6"))
+# Confirmation dwell. An object must stay inside the zone for at least this
+# many SECONDS of video time before it's confirmed (anti-flicker). Measured
+# in seconds, NOT sampled frames.
+# Validated on 15 labelled clips (13 intrusions), 2026-11-26: at 1.0 s all 13
+# intrusions are still caught and repeat alerts fall from 17 (0.6 s) to 12;
+# from 1.5 s short intrusions are missed. See docs/EVALUATION.md.
+CONFIRM_DWELL_SEC = float(os.getenv("CONFIRM_DWELL_SEC", "1.0"))
 
 # When a tracked object stops being seen inside the zone we do NOT close
 # its event immediately. A single missed detection (brief occlusion, a

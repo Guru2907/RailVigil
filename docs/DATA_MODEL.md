@@ -28,11 +28,12 @@ Ids are full UUID hex strings. Locations are plain `latitude`/`longitude` column
 | Change | Phase |
 |---|---|
 | `locations` (named places / cameras with a saved right-of-way polygon) | later |
-| `media` for videos too, replacing `videos` (one job model for photos and videos) | with issue #3 |
-| `intrusion_events` replacing `incidents` (adds location, model version, report numbers `RV-INT-…`) | issue #3, part C |
+| `media` for videos too, replacing `videos` (one job model for photos and videos) | later |
 | findings: segmentation mask, zone Z1/Z2, distance to rail in metres | Phases 4–5 |
 | reports: PDF file, assignee | Future work |
 
-**Report numbers:** `RV-ENC-YYYY-NNNNNN` and `RV-INT-YYYY-NNNNNN`, issued from the `report_counters` row inside the same transaction (atomic `UPDATE … RETURNING`), so they are unique under concurrent jobs.
+**Dropped:** an `intrusion_events` table replacing `incidents` (issue #3, part C). Intrusion results stay in `incidents`, which the app, the report and the paper are built on.
+
+**Report numbers:** `RV-ENC-YYYY-NNNNNN` (and `RV-INT-YYYY-NNNNNN` reserved for intrusion), issued from the `report_counters` row inside the same transaction (atomic `UPDATE … RETURNING`), so they are unique under concurrent jobs.
 
 **Media files are never stored in the database**, only their storage keys and checksums (see ADR-0002).
