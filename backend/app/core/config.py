@@ -46,6 +46,9 @@ LOGIN_MAX_FAILURES = int(os.getenv("LOGIN_MAX_FAILURES", "5"))
 LOGIN_LOCKOUT_MIN = float(os.getenv("LOGIN_LOCKOUT_MIN", "15"))
 # Site shown on the public landing page (optional; otherwise the worst open site).
 FEATURED_SITE_ID = os.getenv("FEATURED_SITE_ID", "").strip() or None
+# Credit line for that site's photograph, shown under it (licences such as CC BY
+# and the Free Art License require one), e.g. "Photograph: A.Savin, Wikimedia Commons, FAL".
+FEATURED_CREDIT = os.getenv("FEATURED_CREDIT", "").strip() or None
 
 # --- database -----------------------------------------------------------
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'railvigil.db'}")
