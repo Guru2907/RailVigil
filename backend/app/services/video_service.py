@@ -37,10 +37,12 @@ def ingest_upload(
     zone_sidecar: str | None = None,
     latitude: float | None = None,
     longitude: float | None = None,
+    uploaded_by: str | None = None,
 ) -> Video:
     label = _clean_label(camera_label)
     location = geo_service.pin_location(latitude, longitude)  # validated before anything is stored
     where = {"latitude": location.latitude, "longitude": location.longitude} if location else {}
+    where["uploaded_by"] = uploaded_by
     zone_points = parse_zone_points(zone_raw) if zone_raw and zone_raw.strip() else None
     suffix = check_extension(upload.filename)
 

@@ -33,7 +33,10 @@ os.environ["STORAGE_DIR"] = str(_TMP / "storage")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from app.api.deps import get_current_user  # noqa: E402
+from app.core import security  # noqa: E402
 from app.db.database import SessionLocal, init_db  # noqa: E402
+from app.db.models.detection import Detection  # noqa: E402,F401  (registers the model before User() below)
 from app.db.models.encroachment import (  # noqa: E402
     EncroachmentFinding,
     EncroachmentSite,
@@ -43,8 +46,10 @@ from app.db.models.encroachment import (  # noqa: E402
     SiteHistory,
 )
 from app.db.models.incident import Incident  # noqa: E402
+from app.db.models.user import User  # noqa: E402
 from app.db.models.video import Video  # noqa: E402
 from app.db.repositories import video_repository  # noqa: E402
+from app.main import app as _app  # noqa: E402
 from app.utils.file_utils import raw_dir, raw_video_path  # noqa: E402
 
 
@@ -61,15 +66,34 @@ def _clean_tables():
     try:
         db.query(Incident).delete()
         db.query(Video).delete()
+        db.query(User).delete()
         # encroachment tables, children before parents
         for model in (Report, SiteHistory, EncroachmentFinding, EncroachmentSite, Media, ReportCounter):
             db.query(model).delete()
         db.commit()
     finally:
         db.close()
+    security.reset_lockouts()
     # stored photos and evidence from earlier tests
     shutil.rmtree(Path(os.environ["STORAGE_DIR"]), ignore_errors=True)
     yield
+
+
+# The working app needs a login. Tests act as this officer unless they are
+# marked `real_auth` (tests/api/test_auth.py), which use real accounts.
+TEST_OFFICER = User(id="test-officer", email="officer@test.example", full_name="Test Officer",
+                    hashed_password="-", is_active=True)
+
+
+@pytest.fixture(autouse=True)
+def _logged_in(request):
+    if request.node.get_closest_marker("real_auth"):
+        _app.dependency_overrides.pop(get_current_user, None)
+        yield
+        return
+    _app.dependency_overrides[get_current_user] = lambda: TEST_OFFICER
+    yield
+    _app.dependency_overrides.pop(get_current_user, None)
 
 
 # --- helpers ---------------------------------------------------------------

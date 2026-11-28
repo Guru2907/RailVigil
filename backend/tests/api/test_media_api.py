@@ -226,7 +226,8 @@ def test_site_review_workflow_and_reopening(api, tmp_path):
     assert site["status"] == "resolved"
     assert [h["to_status"] for h in site["history"]] == [
         "reported", "under_review", "verified", "action_taken", "resolved"]
-    assert site["history"][-1]["actor"] == "SSE Bengaluru"
+    # recorded under the logged-in user; a free-text "actor" in the request is ignored
+    assert site["history"][-1]["actor"] == "Test Officer"
 
     processed(client, queue, upload(client, photo(tmp_path), **at(5)))     # found again
     site = client.get(url).json()

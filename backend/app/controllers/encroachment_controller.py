@@ -131,12 +131,13 @@ def site_detail(db: Session, site_id: str) -> dict:
     }
 
 
-def update_site_status(db: Session, site_id: str, status: str, note: str | None, actor: str) -> dict:
+def update_site_status(db: Session, site_id: str, status: str, note: str | None, actor: str,
+                       actor_id: str | None = None) -> dict:
     site = repo.get_site(db, site_id)
     if site is None:
         raise HTTPException(status_code=404, detail="Site not found")
     actor = (actor or "officer").strip()[:100] or "officer"
-    site_service.change_site_status(db, site, status, note=note, actor=actor)
+    site_service.change_site_status(db, site, status, note=note, actor=actor, actor_id=actor_id)
     db.commit()
     db.refresh(site)
     return site_detail(db, site_id)

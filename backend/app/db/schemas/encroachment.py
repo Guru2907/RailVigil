@@ -94,7 +94,7 @@ class SiteDetailOut(SiteOut):
 class SitePatch(BaseModel):
     status: str
     note: str | None = None
-    actor: str = "officer"
+    actor: str | None = None   # ignored: the change is recorded under the logged-in user
 
 
 class ReportDetailOut(ReportOut):

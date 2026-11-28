@@ -28,6 +28,25 @@ STORAGE_DIR = Path(os.getenv("STORAGE_DIR", BASE_DIR / "storage"))
 CORS_ORIGINS = [o.strip() for o in os.getenv(
     "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
 
+# --- accounts ---------------------------------------------------------------
+# Signs the login tokens. Set SECRET_KEY in backend/.env (never commit it).
+# Without one, a random key is made at startup: logins then end whenever the
+# server restarts, which is fine for development and wrong for deployment.
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+# A login lasts SESSION_IDLE_MIN without activity. While the user keeps working
+# the session is renewed, but never beyond SESSION_MAX_HOURS after the login.
+SESSION_IDLE_MIN = float(os.getenv("SESSION_IDLE_MIN", "30"))
+SESSION_MAX_HOURS = float(os.getenv("SESSION_MAX_HOURS", "8"))
+SESSION_COOKIE = "rv_session"
+# True when the app is served over HTTPS; the cookie is then sent only over HTTPS.
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+PASSWORD_MIN_LEN = 8
+# Failed logins for one email before a short lockout.
+LOGIN_MAX_FAILURES = int(os.getenv("LOGIN_MAX_FAILURES", "5"))
+LOGIN_LOCKOUT_MIN = float(os.getenv("LOGIN_LOCKOUT_MIN", "15"))
+# Site shown on the public landing page (optional; otherwise the worst open site).
+FEATURED_SITE_ID = os.getenv("FEATURED_SITE_ID", "").strip() or None
+
 # --- database -----------------------------------------------------------
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'railvigil.db'}")
 

@@ -97,14 +97,16 @@ def find_nearby_site(db: Session, cls: str, lat: float, lon: float,
 
 
 def change_site_status(db: Session, site: EncroachmentSite, to_status: str,
-                       note: str | None = None, actor: str = "system") -> SiteHistory:
+                       note: str | None = None, actor: str = "system",
+                       actor_id: str | None = None) -> SiteHistory:
     """Move a site along the review workflow; invalid moves raise InvalidTransition (409)."""
     if to_status not in STATUSES:
         raise ValidationFailed(f"Unknown status '{to_status}'. Allowed: {', '.join(STATUSES)}.")
     if to_status not in TRANSITIONS[site.status]:
         allowed = ", ".join(sorted(TRANSITIONS[site.status])) or "none"
         raise InvalidTransition(f"A '{site.status}' site cannot move to '{to_status}'. Allowed: {allowed}.")
-    entry = SiteHistory(site_id=site.id, from_status=site.status, to_status=to_status, note=note, actor=actor)
+    entry = SiteHistory(site_id=site.id, from_status=site.status, to_status=to_status, note=note,
+                        actor=actor, actor_id=actor_id)
     site.status = to_status
     db.add(entry)
     return entry

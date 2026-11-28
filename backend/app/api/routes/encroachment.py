@@ -3,8 +3,10 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.api.deps import get_current_user
 from app.controllers import encroachment_controller as ctl
 from app.db.database import get_db
+from app.db.models.user import User
 from app.db.repositories import encroachment_repository as repo
 from app.db.schemas.encroachment import FindingOut, SiteDetailOut, SiteOut, SitePatch
 
@@ -55,7 +57,9 @@ def get_site(site_id: str, db: Session = Depends(get_db)):
 
 
 @router.patch("/sites/{site_id}", response_model=SiteDetailOut)
-def update_site(site_id: str, body: SitePatch, db: Session = Depends(get_db)):
+def update_site(site_id: str, body: SitePatch, db: Session = Depends(get_db),
+                user: User = Depends(get_current_user)):
     """Review workflow: reported -> under_review -> verified -> action_taken ->
-    resolved, or -> false_positive. Invalid moves return 409."""
-    return ctl.update_site_status(db, site_id, body.status, body.note, body.actor)
+    resolved, or -> false_positive. Invalid moves return 409. The change is
+    recorded under the logged-in user."""
+    return ctl.update_site_status(db, site_id, body.status, body.note, user.display_name, actor_id=user.id)

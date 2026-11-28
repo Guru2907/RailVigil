@@ -100,7 +100,8 @@ def _parse_zone(zone_raw: str | None, zone_format: str):
 
 def ingest_images(db: Session, uploads: list[UploadFile], *, zone_raw: str | None = None,
                   zone_format: str = "pixel", zone_sidecar: str | None = None,
-                  latitude=None, longitude=None, camera_label: str | None = None) -> list[IngestResult]:
+                  latitude=None, longitude=None, camera_label: str | None = None,
+                  uploaded_by: str | None = None) -> list[IngestResult]:
     if not uploads:
         raise ValidationFailed("Upload at least one image.")
     if len(uploads) > config.MAX_IMAGES_PER_UPLOAD:
@@ -156,6 +157,7 @@ def ingest_images(db: Session, uploads: list[UploadFile], *, zone_raw: str | Non
                 longitude=item.location.longitude if item.location else None,
                 location_source=item.location.source if item.location else "none",
                 zone_json=json.dumps(item.zone.as_record()), camera_label=label,
+                uploaded_by=uploaded_by,
             )
             media.original_key = storage_service.media_key(media.id, f"{ORIGINAL_STEM}{item.suffix}")
             storage_service.put_file(media.original_key, item.temp_path)

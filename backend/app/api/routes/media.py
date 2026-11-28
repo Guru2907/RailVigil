@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from sqlalchemy.orm import Session
 
+from app.api.deps import get_current_user
 from app.controllers import encroachment_controller as ctl
 from app.db.database import get_db
+from app.db.models.user import User
 from app.db.repositories import encroachment_repository as repo
 from app.db.schemas.encroachment import MediaDetailOut, MediaOut, UploadResultOut
 from app.services import image_service
@@ -22,10 +24,11 @@ def upload_images(
     longitude: float | None = Form(None),
     camera_label: str | None = Form(None),
     db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
 ):
     results = image_service.ingest_images(
         db, files, zone_raw=zone_points, zone_format=zone_format, zone_sidecar=zone_sidecar,
-        latitude=latitude, longitude=longitude, camera_label=camera_label,
+        latitude=latitude, longitude=longitude, camera_label=camera_label, uploaded_by=user.id,
     )
     return [ctl.media_out(r.media, duplicate=r.duplicate) for r in results]
 
