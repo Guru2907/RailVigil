@@ -24,7 +24,7 @@ An **intrusion** is a person, vehicle, or animal that enters a configured track-
 |---|---|---|
 | `CONF_THRESHOLD` | 0.35 | detector confidence cut-off |
 | `FRAME_SAMPLE_INTERVAL` | 3 | detection on every 3rd frame |
-| `CONFIRM_DWELL_SEC` | 0.6 s | the paper draft states 3 s; to be settled by evaluation |
+| `CONFIRM_DWELL_SEC` | 1.0 s | validated on 15 labelled clips, 2026-11-26 (`docs/EVALUATION.md`) |
 | `MISS_GRACE_SEC` | 1.0 s | |
 | `ID_MERGE_MIN_IOU` | 0.3 | continue event after tracker ID switch |
 | `PERSISTENT_DWELL_THRESHOLD_SEC` | 8 s | demo value |

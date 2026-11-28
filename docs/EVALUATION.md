@@ -29,7 +29,7 @@ python scripts/evaluate_intrusion.py --clips-dir /path/to/clips --run-pipeline \
 ```
 
 ### Threshold status (issue #3)
-First logged run: 2026-11-26 (see "Intrusion results" below). It supports **`CONFIRM_DWELL_SEC` = 1.0** over the current 0.6 (same recall, fewer extra alerts); the default is not changed in this PR. The other defaults in `backend/app/core/config.py` remain **candidates**. Do not change comments to "validated" until a row is added below with reproducible metrics. Paper draft "3 s" confirmation is **not** adopted until measured recall/precision support it.
+First logged run: 2026-11-26 (see "Intrusion results" below). It supports **`CONFIRM_DWELL_SEC` = 1.0** over 0.6 (same recall, fewer extra alerts), and 1.0 s is now the default. The other defaults in `backend/app/core/config.py` remain **candidates**; only the dwell time was swept. Do not change comments to "validated" until a row is added below with reproducible metrics. Paper draft "3 s" confirmation is **not** adopted until measured recall/precision support it.
 
 Rows in `labels.csv` must match clips we actually have, with start/end times checked by watching each clip (no placeholder rows).
 
