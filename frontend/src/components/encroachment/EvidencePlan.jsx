@@ -9,13 +9,16 @@ import { SEVERITY_COLOR, normaliseSeverity } from "../../utils/severity.js";
 // numbered. Every shape comes from stored data: the zone outlined at upload
 // and the detector's boxes.
 //   findings: the site's findings on ONE photo (same media_id), most severe first
-export default function EvidencePlan({ findings, className = "" }) {
+//   photo: the photograph's record when the caller already has it (the public
+//          landing page gets it without a login); otherwise it is fetched
+export default function EvidencePlan({ findings, photo: given = null, className = "" }) {
   const mediaId = findings?.[0]?.media_id;
-  const [photo, setPhoto] = useState(null);
+  const [fetched, setPhoto] = useState(null);
   const [failed, setFailed] = useState(false);
+  const photo = given || fetched;
 
   useEffect(() => {
-    if (!mediaId) return undefined;
+    if (!mediaId || given) return undefined;
     let cancelled = false;
     setPhoto(null);
     setFailed(false);
@@ -25,7 +28,7 @@ export default function EvidencePlan({ findings, className = "" }) {
     return () => {
       cancelled = true;
     };
-  }, [mediaId]);
+  }, [mediaId, given]);
 
   if (!mediaId || failed) {
     return (
