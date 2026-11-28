@@ -37,7 +37,7 @@ def _featured_photo_id(db: Session, site) -> str | None:
 @router.get("/overview")
 def overview(db: Session = Depends(get_db)):
     stats = stats_service.summary(db)
-    reports = [{"report_no": r.report_no, "reason": r.reason, "created_at": r.created_at}
+    reports = [{"report_no": r.report_no, "reason": r.reason, "site_id": r.site_id, "created_at": r.created_at}
                for r in repo.list_reports(db, limit=5)]
     featured = None
     site = _featured_site(db)
@@ -55,7 +55,8 @@ def overview(db: Session = Depends(get_db)):
                 },
                 # Only what the drawing needs: no notes, sources or file links.
                 "findings": [{"id": f["id"], "media_id": f["media_id"], "cls": f["cls"], "label": f["label"],
-                              "bbox": f["bbox"], "severity": f["severity"], "severity_score": f["severity_score"]}
+                              "bbox": f["bbox"], "severity": f["severity"], "severity_score": f["severity_score"],
+                              "overlap_ratio": f["overlap_ratio"]}
                              for f in findings],
             }
     return {"stats": stats, "latest_reports": reports, "featured": featured}

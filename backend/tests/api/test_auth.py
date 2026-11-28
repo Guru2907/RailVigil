@@ -227,7 +227,8 @@ def test_public_overview_shows_only_the_featured_site(api, tmp_path):  # noqa: F
     overview = client.get("/api/public/overview").json()
     featured = overview["featured"]
     assert featured is not None and featured["findings"]
-    assert set(featured["findings"][0]) == {"id", "media_id", "cls", "label", "bbox", "severity", "severity_score"}
+    assert set(featured["findings"][0]) == {"id", "media_id", "cls", "label", "bbox", "severity", "severity_score",
+                                            "overlap_ratio"}
     assert len(overview["latest_reports"]) >= 1
     photo_resp = client.get(featured["photo"]["original_url"])
     assert photo_resp.status_code == 200 and photo_resp.content[:2] == b"\xff\xd8"
