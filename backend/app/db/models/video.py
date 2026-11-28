@@ -21,6 +21,7 @@ class Video(Base):
     id = Column(String, primary_key=True, default=_uuid)
     filename = Column(String, nullable=False)           # stored filename on disk
     original_filename = Column(String, nullable=True)   # what the user uploaded
+    uploaded_by = Column(String, nullable=True, index=True)   # users.id
 
     # Lifecycle:  awaiting_zone -> queued -> processing -> done | failed
     # A video is `queued` from the moment the upload is accepted. If the

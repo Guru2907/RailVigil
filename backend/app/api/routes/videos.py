@@ -2,8 +2,10 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
+from app.api.deps import get_current_user
 from app.controllers import video_controller
 from app.db.database import get_db
+from app.db.models.user import User
 from app.db.repositories import video_repository
 from app.db.schemas.video import VideoDetailOut, VideoOut, ZoneAssignIn
 from app.utils.file_utils import find_output_file
@@ -20,8 +22,10 @@ def upload_video(
     latitude: float | None = Form(None, description="Camera location (optional); incidents are shown on the map"),
     longitude: float | None = Form(None),
     db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
 ):
-    return video_controller.upload_video(db, video, zone_points, camera_label, zone_sidecar, latitude, longitude)
+    return video_controller.upload_video(db, video, zone_points, camera_label, zone_sidecar, latitude, longitude,
+                                         uploaded_by=user.id)
 
 
 @router.get("", response_model=list[VideoOut])

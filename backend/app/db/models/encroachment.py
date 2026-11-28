@@ -43,6 +43,7 @@ class Media(Base):
     error = Column(Text, nullable=True)
 
     original_filename = Column(String, nullable=True)
+    uploaded_by = Column(String, nullable=True, index=True)   # users.id
     sha256 = Column(String(64), nullable=False, unique=True)   # the same file uploaded twice is one media row
     width = Column(Integer, nullable=True)
     height = Column(Integer, nullable=True)
@@ -129,7 +130,8 @@ class SiteHistory(Base):
     from_status = Column(String, nullable=True)   # None when the site is created
     to_status = Column(String, nullable=False)
     note = Column(Text, nullable=True)
-    actor = Column(String, nullable=False, default="system")
+    actor = Column(String, nullable=False, default="system")   # a person's name, or "system"
+    actor_id = Column(String, nullable=True, index=True)        # users.id when a person made the change
     created_at = Column(DateTime(timezone=True), nullable=False, default=_now)
 
     site = relationship("EncroachmentSite", back_populates="history")

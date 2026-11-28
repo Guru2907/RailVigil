@@ -10,6 +10,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from app.api.router import api_router
+from app.api.session import add_session_renewal
 from app.core import config
 from app.core.logging import configure_logging
 from app.db.database import init_db
@@ -56,6 +57,7 @@ app = FastAPI(
 
 # Order matters: errors first (inner), CORS last (outer). See error_handler.py.
 add_error_handlers(app)
+add_session_renewal(app)   # renews the login cookie while the user is active
 add_cors(app)
 
 app.include_router(api_router)

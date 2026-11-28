@@ -1,14 +1,28 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from app.api.routes import encroachment, health, incidents, map_features, media, reports, stats, videos
+from app.api.deps import get_current_user
+from app.api.routes import (
+    auth,
+    encroachment,
+    health,
+    incidents,
+    map_features,
+    media,
+    public,
+    reports,
+    stats,
+    videos,
+)
 
 api_router = APIRouter(prefix="/api")
 
+# Open without a login: the health check, signing up and logging in, and the
+# landing page's overview (routes/public.py says exactly what it shows).
 api_router.include_router(health.router)
-api_router.include_router(videos.router)
-api_router.include_router(incidents.router)
-api_router.include_router(media.router)
-api_router.include_router(encroachment.router)
-api_router.include_router(reports.router)
-api_router.include_router(map_features.router)
-api_router.include_router(stats.router)
+api_router.include_router(auth.router)
+api_router.include_router(public.router)
+
+# The working app: every route needs a logged-in user.
+_logged_in = [Depends(get_current_user)]
+for _module in (videos, incidents, media, encroachment, reports, map_features, stats):
+    api_router.include_router(_module.router, dependencies=_logged_in)
