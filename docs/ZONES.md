@@ -11,7 +11,7 @@ Both modules decide "is this on railway land / in the danger area" against a zon
 1. **manual** — points sent with the upload (`zone_points`, pixel coordinates from the drawing canvas) or `--zone` on the CLI.
 2. **sidecar** — a `zone_sidecar` JSON form field, or a `<video-stem>.zone.json` file next to the video (CLI).
 3. **camera** — an entry for the upload's camera label in the `CAMERA_ZONES` environment variable.
-4. **auto** — automatic zone from track detection. *Not implemented yet*; the provider returns nothing until a validated estimator is plugged in.
+4. **auto** — automatic zone from track detection. Not implemented; the provider returns nothing (future work).
 
 ## Formats
 Sidecar / camera record:
@@ -27,7 +27,7 @@ Validation: at least 3 points, at most `MAX_ZONE_POINTS`, finite numbers, inside
 ## Deferred zone (`awaiting_zone`)
 If no zone source is available at upload, the video is stored as `awaiting_zone` (not queued, not recovered, not counted toward queue limits). `PUT /api/videos/{id}/zone` validates points and queues processing. Invalid zones remain HTTP 422; missing zone at resolve time raises `ZoneUnavailable`.
 
-## Planned
+## Future work
 - **Encroachment zones:** Z1 track/fouling zone and Z2 railway corridor built around detected rails, plus Z3 operator-drawn right-of-way — see [ENCROACHMENT_SPEC.md](ENCROACHMENT_SPEC.md).
 - `zone_mode` per upload (`manual` / `auto` / `hybrid`), a `POST /api/zones/suggest` endpoint.
 - A confidence value on every resolved zone once automatic zones exist.

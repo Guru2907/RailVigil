@@ -1,45 +1,36 @@
-# Dataset plan (encroachment)
+# Dataset (encroachment)
 
-Owner: Gurpreet. Images and labels are **not** committed (`datasets/` is git-ignored); only `datasets/manifest.csv` and this guide are.
+Owner: Gurpreet. Images and labels are **not** committed (`datasets/` is git-ignored except the manifest and the intrusion labels); `datasets/manifest.csv` records every photograph.
 
-## Sources
+## What it holds
+561 openly licensed photographs:
 
-| Source | Why | Licence notes |
+| Source | Photographs | Licence notes |
 |---|---|---|
-| Own photos | Indian corridors, GPS on, known rights | Take them from platforms, overbridges or public roads — never by entering the track |
-| Mapillary API | Street-level images with GPS near level crossings and roadside track | CC BY-SA; keep attribution |
-| Wikimedia Commons | Often geotagged; categories for Indian railway lines and settlements along railways | Per-file licence; keep author and licence |
-| Flickr | Not used: no free API keys are available (2026-10). Individual CC photos may still be added by hand with `add_images.py --credits` | CC-licensed images only |
-| RailSem19 | Rail and vegetation/building masks for the rail-track helper class | Research licence — check before use |
-| TACO, Roboflow Universe | Litter and debris examples | Per-dataset licence |
+| Wikimedia Commons | 295 | per-file licence; author and licence kept in the manifest |
+| TACO (litter dataset) | 100 | training only, never in validation or test |
+| Mapillary | 84 | CC BY-SA 4.0; chosen along railway lines in OpenStreetMap |
+| Flickr | 59 | CC-licensed photographs added by hand with their credits |
+| Pixabay | 16 | Pixabay licence |
+| Other open sources | 7 | per-file licence |
 
-**Reddit:** not used for training. Browser scraping breaks Reddit's user agreement, the data API terms forbid training AI models on user content without the rights-holders' permission, and Reddit strips GPS from images. At most a small set fetched through the official API may be used to *test* the model, with credit.
+By country: 247 from India, 198 from 13 other countries in Asia and Africa (Vietnam, Sri Lanka, Kenya, Indonesia, Bangladesh, Nigeria, Egypt, Ghana, Pakistan, Tanzania, the Philippines, Ethiopia, Nepal), 16 with no recorded country, and the 100 TACO photographs.
 
-## India-only rule and outside data
-- Every photo in **val and test** is from India, checked by coordinates against a traced India outline that excludes Bangladesh, Nepal, Pakistan and Sri Lanka, or by Indian place names on Commons. Reported accuracy is therefore India-only.
-- Outside data (TACO litter) is marked `role=train_only`. `build_dataset.py` always puts it in train and fails if it ever appears in val or test.
-- TACO outlines individual litter items; only items covering at least 0.3 % of the photo are kept, all mapped to `debris_waste`.
+**Reddit is not used.** Browser scraping breaks Reddit's user agreement, the data API terms forbid training on user content without the rights-holders' permission, and Reddit strips GPS from images.
 
 ## Manifest
-Every image gets one row in `datasets/manifest.csv`:
-`image_id, file, source, source_url, licence, author, lat, lon, captured_at, location_source, split`
-
-## Workflow (implemented)
-The tools in [`training/`](../training/README.md) cover every step, run in order:
-1. `add_images.py`: copy photos in, read GPS, record source and licence in the manifest.
-2. `prelabel.py`: pretrained baseline + MobileSAM draw first-guess masks for upload.
-3. Correct in Roboflow/CVAT, export as YOLO segmentation.
-4. `import_labels.py`: bring the corrected export back. Uncorrected pre-labels are refused.
-5. `build_dataset.py`: location-safe splits and the training folder.
-6. `train.py`, `evaluate.py`, `promote.py`.
-
-The step-by-step guide is in [training/README.md](../training/README.md).
-
-## Labelling
-- Tool: CVAT or Roboflow, polygon masks, classes from [ENCROACHMENT_SPEC.md](ENCROACHMENT_SPEC.md).
-- Pre-label with YOLO-World / Open Images V7 + MobileSAM (`training/prelabel.py`), then correct by hand. Pre-labels are never ground truth.
-- Also label "no encroachment" images (clean corridors, legitimate railway structures such as signal huts and relay rooms) as hard negatives.
-- Target: about 300–500 instances per class to start.
+One row per photograph in `datasets/manifest.csv`:
+`image_id, file, original_name, source, source_url, licence, author, lat, lon, captured_at, location_source, group, split, added_at, role, country, region, tier`.
+`role=train_only` marks outside data such as TACO; `build_dataset.py` always puts it in training and fails if it ever appears in validation or test.
 
 ## Splits
-Split by **location**, not by image: images of the same site never appear in both training and test sets. Test set frozen once created.
+By **location**, not by photograph: photographs within 300 m of each other, or of the same scene, share a split, so a model is never tested on a place it trained on. The 553 labelled photographs give **412 for training, 75 for validation and 66 for the test**. Results are reported for all test photographs and separately for India (42) and other countries (24).
+
+## Labels
+- Classes: `structure_permanent`, `structure_temporary`, `vegetation`, `material_dump`, `vehicle_parked` (`debris_waste` was folded into `material_dump`). Polygon masks, YOLO segmentation format.
+- **Training and validation:** pre-labelled by the pretrained ensemble with MobileSAM masks (`training/prelabel.py`), then corrected by hand. Pre-labels are never ground truth; `import_labels.py` refuses uncorrected ones.
+- **Blind test key:** the 66 test photographs were labelled from scratch with no model output shown (`datasets/labels_test/A`, 99 objects). A second labeller labelled a random 20 independently (`datasets/labels_test/B`) to measure agreement between people. See [EVALUATION.md](EVALUATION.md).
+- Photographs with no encroachment (clean corridors, legitimate railway structures) are kept as hard negatives.
+
+## Tools
+Everything is in [`training/`](../training/README.md), run in order: `add_images.py` (copy in, read GPS, record source and licence), `prelabel.py`, correction in Roboflow or CVAT, `import_labels.py`, `build_dataset.py` (location-safe splits), `train.py`, `evaluate.py`, `promote.py`. The labelling guide is [training/LABELLING_GUIDE.md](../training/LABELLING_GUIDE.md).

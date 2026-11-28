@@ -28,13 +28,13 @@ python scripts/evaluate_intrusion.py --clips-dir /path/to/clips --run-pipeline \
   --sweep confirm_dwell 0.3,0.6,1.0,2.0,3.0
 ```
 
-### Threshold status (issue #3)
+### Threshold status
 First logged run: 2026-11-26 (see "Intrusion results" below). It supports **`CONFIRM_DWELL_SEC` = 1.0** over 0.6 (same recall, fewer extra alerts), and 1.0 s is now the default. The other defaults in `backend/app/core/config.py` remain **candidates**; only the dwell time was swept. Do not change comments to "validated" until a row is added below with reproducible metrics. Paper draft "3 s" confirmation is **not** adopted until measured recall/precision support it.
 
 Rows in `labels.csv` must match clips we actually have, with start/end times checked by watching each clip (no placeholder rows).
 
 ## Paper
-The draft paper's 96-track benchmark results are not backed by code or data in this repository. They must be reproduced from code added here or removed from the paper.
+The paper uses only the results recorded in this file. An early draft's 96-track benchmark could not be reproduced from this repository and was removed.
 
 ## How to produce the numbers
 - **Trained model:** `training/evaluate.py --name <run>`. Ultralytics validation on the frozen **test** split gives mask and box precision, recall, mAP50 and mAP50-95 per class. Saved as `training/runs/<run>/eval_test.json`.
@@ -224,8 +224,8 @@ Rule fixed in advance: candidates = baseline and `v2-m-f10`; each class goes to 
 | `confirm_dwell` | Caught | Extra alerts on a real intrusion | Alerts on nothing | Precision (strict) | Time to alert |
 |---|---|---|---|---|---|
 | 0.3 s | 13/13 | 20 | 2 | 0.37 | 0.79 s |
-| 0.6 s (default) | 13/13 | 17 | 1 | 0.42 | 1.16 s |
-| **1.0 s** | **13/13** | **12** | **1** | **0.50** | **1.75 s** |
+| 0.6 s (earlier default) | 13/13 | 17 | 1 | 0.42 | 1.16 s |
+| **1.0 s (default)** | **13/13** | **12** | **1** | **0.50** | **1.75 s** |
 | 1.5 s | 11/13 | 10 | 1 | 0.50 | 2.32 s |
 | 2.0 s | 10/13 | 10 | 1 | 0.48 | 2.84 s |
 
