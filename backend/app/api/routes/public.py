@@ -49,9 +49,14 @@ def overview(db: Session = Depends(get_db)):
             findings = [f for f in ctl.site_detail(db, site.id)["findings"] if f["media_id"] == media.id]
             featured = {
                 "site": ctl.site_out(site, None),
+                # Only for the configured site: the credit belongs to that photograph.
+                "credit": config.FEATURED_CREDIT if site.id == config.FEATURED_SITE_ID else None,
                 "photo": {
                     "id": media.id, "width": detail["width"], "height": detail["height"], "zone": detail["zone"],
-                    "original_url": f"{PUBLIC}/photo",
+                    # The id only changes the address when the featured photo changes, so a
+                    # browser never shows a cached copy of the previous one. The route
+                    # still serves the featured photo whatever the id says.
+                    "original_url": f"{PUBLIC}/photo?v={media.id}",
                 },
                 # Only what the drawing needs: no notes, sources or file links.
                 "findings": [{"id": f["id"], "media_id": f["media_id"], "cls": f["cls"], "label": f["label"],

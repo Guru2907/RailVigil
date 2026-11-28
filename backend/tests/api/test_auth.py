@@ -232,10 +232,27 @@ def test_public_overview_shows_only_the_featured_site(api, tmp_path):  # noqa: F
     assert len(overview["latest_reports"]) >= 1
     photo_resp = client.get(featured["photo"]["original_url"])
     assert photo_resp.status_code == 200 and photo_resp.content[:2] == b"\xff\xd8"
+    # the address names the photo, so a new featured photo is never served from a browser's cache
+    assert featured["photo"]["original_url"].endswith(f"?v={featured['photo']['id']}")
+    # the id in the address cannot fetch any other photo: the route serves the featured one regardless
+    other = client.get(f"/api/public/featured/photo?v={first['id']}")
+    assert other.status_code == 200 and other.content == photo_resp.content
 
     # everything else still needs a login
     assert client.get(first["original_url"]).status_code == 401
     assert client.get(f"/api/encroachment/sites/{featured['site']['id']}").status_code == 401
+
+
+def test_featured_credit_only_for_the_configured_site(api, tmp_path, monkeypatch):  # noqa: F811
+    client, queue = api
+    register(client)
+    processed(client, queue, upload(client, photo(tmp_path), **at(0)))
+    site_id = client.get("/api/encroachment/sites").json()[0]["id"]
+    monkeypatch.setattr(config, "FEATURED_CREDIT", "Photograph: A. Person, Wikimedia Commons, CC BY 4.0")
+    monkeypatch.setattr(config, "FEATURED_SITE_ID", site_id)
+    assert client.get("/api/public/overview").json()["featured"]["credit"].startswith("Photograph: A. Person")
+    monkeypatch.setattr(config, "FEATURED_SITE_ID", None)        # fallback site: no credit claimed for it
+    assert client.get("/api/public/overview").json()["featured"]["credit"] is None
 
 
 def test_public_overview_with_no_sites(client):

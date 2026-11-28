@@ -56,7 +56,7 @@ export default function LandingPage() {
         if (cancelled) return;
         setStats(o.stats);
         setReports(o.latest_reports);
-        setSite(o.featured ? { ...o.featured.site, findings: o.featured.findings, photo: o.featured.photo } : false);
+        setSite(o.featured ? { ...o.featured.site, findings: o.featured.findings, photo: o.featured.photo, credit: o.featured.credit } : false);
       })
       .catch(() => {
         if (cancelled) return;
@@ -161,7 +161,10 @@ export default function LandingPage() {
           )}
         </div>
       </section>
-      <p className="mt-2 text-xs text-canvas-muted">A site from the register, as an officer sees it. Pink wash: railway land outlined on the photo. Boxes: findings.</p>
+      <p className="mt-2 text-xs text-canvas-muted">
+        A site from the register, as an officer sees it. Pink wash: railway land outlined on the photo. Boxes: findings.
+        {site?.credit && ` ${site.credit}.`}
+      </p>
 
       <div className="mt-14">
         <Section title="From a photograph to a case, in four steps">
