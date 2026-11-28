@@ -1,5 +1,10 @@
+import AuthProvider from "./auth/AuthProvider.jsx";
 import AppRouter from "./router/AppRouter.jsx";
 
 export default function App() {
-  return <AppRouter />;
+  return (
+    <AuthProvider>
+      <AppRouter />
+    </AuthProvider>
+  );
 }

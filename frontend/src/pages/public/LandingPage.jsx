@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ImagePlus, Video } from "lucide-react";
-import { getSite, getStatsSummary, listReports, listSites } from "../../api/encroachment.js";
+import { getPublicOverview } from "../../api/auth.js";
 import EvidencePlan from "../../components/encroachment/EvidencePlan.jsx";
 import PlanMap from "../../components/plan/PlanMap.jsx";
 import { SeverityBadge, Skeleton, btn } from "../../components/ui/index.jsx";
@@ -9,10 +9,10 @@ import { CountUp, Reveal } from "../../components/ui/motion.jsx";
 import { REASON_LABEL, classLabel, shortSite } from "../../utils/encroachmentFormat.js";
 import { timeAgo } from "../../utils/formatDate.js";
 
-const OPEN = "reported,under_review,verified,action_taken";
-// The site shown on the first screen. Set VITE_FEATURED_SITE_ID to choose one;
-// otherwise it is the open site whose evidence the detector is most sure of.
-const FEATURED = import.meta.env.VITE_FEATURED_SITE_ID;
+// Everything on this page comes from one public call (GET /api/public/overview):
+// the summary numbers, the latest report numbers and one featured site. The
+// featured site is set with FEATURED_SITE_ID in backend/.env; otherwise it is
+// the worst open site. Nothing else is readable without a login.
 
 const STEPS = [
   ["Photograph the track side", "Upload a photo and outline the railway land on it. The outline is the pink wash you see on every piece of evidence."],
@@ -51,16 +51,19 @@ export default function LandingPage() {
 
   useEffect(() => {
     let cancelled = false;
-    getStatsSummary()
-      .then((s) => !cancelled && setStats(s))
-      .catch(() => !cancelled && setOffline(true));
-    listReports({ limit: 5 })
-      .then((r) => !cancelled && setReports(r))
-      .catch(() => !cancelled && setReports([]));
-    const fallback = () => listSites({ status: OPEN, severity: "critical,high", limit: 1 }).then((list) => (list[0] ? getSite(list[0].id) : null));
-    (FEATURED ? getSite(FEATURED).catch(fallback) : fallback())
-      .then((s) => !cancelled && setSite(s || false))
-      .catch(() => !cancelled && setSite(false));
+    getPublicOverview()
+      .then((o) => {
+        if (cancelled) return;
+        setStats(o.stats);
+        setReports(o.latest_reports);
+        setSite(o.featured ? { ...o.featured.site, findings: o.featured.findings, photo: o.featured.photo } : false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setOffline(true);
+        setReports([]);
+        setSite(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -122,7 +125,7 @@ export default function LandingPage() {
       {/* The mechanism, on real data: a photograph as a land plan, and its mark on the plan */}
       <section aria-label="A site from the register" className="grid grid-cols-1 border-2 border-rule bg-surface lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="min-w-0 border-b-2 border-rule p-4 lg:border-b-0 lg:border-r-2">
-          {site === null ? <Skeleton className="aspect-[16/9] w-full !rounded-none" /> : site ? <EvidencePlan findings={onPhoto} /> : <EmptyHero />}
+          {site === null ? <Skeleton className="aspect-[16/9] w-full !rounded-none" /> : site ? <EvidencePlan findings={onPhoto} photo={site.photo} /> : <EmptyHero />}
         </div>
         <div className="flex min-w-0 flex-col">
           {site ? (
