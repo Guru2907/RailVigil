@@ -208,6 +208,7 @@ docs/               specifications, data model, evaluation, decision records
 | [SETUP_POSTGRES.md](docs/SETUP_POSTGRES.md) | local PostgreSQL + PostGIS |
 | [training/README.md](training/README.md) | dataset and training tools, step by step |
 | [decisions/](docs/decisions/) | architecture decision records |
+| [submission/](docs/submission/) | final viva slides, project report and IEEE paper |
 
 ## Team
 
@@ -219,7 +220,7 @@ Final-year project, B.Tech Computer Science and Engineering (Networks), Presiden
 | Siddeshwar | Intrusion module |
 | Anam Areeba | Labelling and second-labeller agreement study |
 
-Guide: **Ms. Impa B H**, Assistant Professor, Presidency University.
+Guide: **Dr. Impa B H**, Assistant Professor, Presidency University.
 
 ### Acknowledgements
 Photographs from contributors to Wikimedia Commons, Mapillary, Flickr, Pixabay and the TACO dataset, used under their open licences; [`datasets/manifest.csv`](datasets/manifest.csv) records the author, source and licence of each one. Map data © OpenStreetMap contributors, railway layer © OpenRailwayMap, basemap © Esri.
