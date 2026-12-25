@@ -17,6 +17,7 @@ from app.db.database import init_db
 from app.middleware.cors import add_cors
 from app.middleware.error_handler import add_error_handlers
 from app.services import image_jobs, job_queue
+from app.services.demo_limits import add_rate_limits
 
 logger = logging.getLogger(__name__)
 
@@ -58,6 +59,7 @@ app = FastAPI(
 # Order matters: errors first (inner), CORS last (outer). See error_handler.py.
 add_error_handlers(app)
 add_session_renewal(app)   # renews the login cookie while the user is active
+add_rate_limits(app)       # per-IP limits on the public demo (off unless DEMO_LIMITS)
 add_cors(app)
 
 app.include_router(api_router)

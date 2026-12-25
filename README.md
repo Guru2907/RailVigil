@@ -153,11 +153,12 @@ Frontend: `VITE_API_BASE_URL`, the API address, is read at **build** time.
 
 ## Deployment
 
-- **One backend process** (`uvicorn app.main:app --host 0.0.0.0 --port 8000`, no `--workers`), behind a reverse proxy that terminates HTTPS.
-- **Same site for both halves.** The session cookie is `SameSite=Lax`, so the frontend and the API must share a site: one domain with the API under `/api`, or subdomains of one domain (for example `app.example.org` and `api.example.org`). A frontend and an API on two unrelated domains will not keep users logged in.
-- Set `SECRET_KEY` (for example `python -c "import secrets; print(secrets.token_urlsafe(48))"`), `COOKIE_SECURE=true`, `CORS_ORIGINS` to the frontend's address, and `DATABASE_URL` to PostgreSQL with PostGIS.
-- Build the frontend with `VITE_API_BASE_URL` set to the public API address (`npm run build`) and serve `frontend/dist/` as static files, with every unknown path falling back to `index.html`.
-- Keep `STORAGE_DIR`, `DATA_DIR` and `OUTPUTS_DIR` on persistent disk, and copy the model weights into `MODELS_DIR`.
+The live copy runs on Vercel (frontend), one AWS EC2 server (API and models) and Neon (PostgreSQL + PostGIS), all on free plans. [docs/DEPLOY.md](docs/DEPLOY.md) has the steps; the server files are in [deploy/aws/](deploy/aws/).
+
+- **One backend process** (`uvicorn app.main:app`, no `--workers`), behind nginx, which terminates HTTPS and rate-limits.
+- **Same site for both halves.** The session cookie is `SameSite=Lax`. Vercel forwards `/api/*` to the server ([frontend/vercel.json](frontend/vercel.json)), so the browser only sees one site.
+- **Limits for open sign-up.** `DEMO_LIMITS=true` turns on per-visitor request, login and sign-up rates, daily upload quotas per account and for the site, and a free-disk guard ([backend/app/services/demo_limits.py](backend/app/services/demo_limits.py)). They are off locally.
+- Set `SECRET_KEY`, `COOKIE_SECURE=true`, `CORS_ORIGINS` and `DATABASE_URL` on the server, and keep `STORAGE_DIR`, `DATA_DIR`, `OUTPUTS_DIR` and `MODELS_DIR` on its disk.
 
 ## Testing
 

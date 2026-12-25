@@ -24,7 +24,7 @@ from app.cv.common.zones import ResolvedZone, ZoneResolver
 from app.cv.encroachment.pipeline import load_image
 from app.db.models.encroachment import Media
 from app.db.repositories import encroachment_repository as repo
-from app.services import geo_service, image_jobs, storage_service
+from app.services import demo_limits, geo_service, image_jobs, storage_service
 from app.utils.file_utils import delete_quietly
 from app.utils.zone_validation import parse_zone_points
 
@@ -114,6 +114,7 @@ def ingest_images(db: Session, uploads: list[UploadFile], *, zone_raw: str | Non
     manual_zone = _parse_zone(zone_raw, zone_format)
     if repo.count_unfinished_media(db) >= config.MAX_QUEUED_JOBS:
         raise AppError("The server has too many photos waiting to be processed. Please try again later.", 429)
+    demo_limits.check_photos(db, uploaded_by, len(uploads))
 
     checked: list[_Checked] = []
     created: list[Media] = []
