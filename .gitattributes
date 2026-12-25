@@ -24,3 +24,5 @@
 *.db binary
 *.pdf binary
 *.pptx binary
+*.sh text eol=lf
+deploy/** text eol=lf
