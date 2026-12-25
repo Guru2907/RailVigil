@@ -220,7 +220,6 @@ Final-year project, B.Tech Computer Science and Engineering (Networks), Presiden
 | Siddeshwar | Intrusion module |
 | Anam Areeba | Labelling and second-labeller agreement study |
 
-Guide: **Dr. Impa B H**, Assistant Professor, Presidency University.
 
 ### Acknowledgements
 Photographs from contributors to Wikimedia Commons, Mapillary, Flickr, Pixabay and the TACO dataset, used under their open licences; [`datasets/manifest.csv`](datasets/manifest.csv) records the author, source and licence of each one. Map data © OpenStreetMap contributors, railway layer © OpenRailwayMap, basemap © Esri.
