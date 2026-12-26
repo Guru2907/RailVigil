@@ -9,6 +9,8 @@
 ![PostgreSQL + PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+**Live demo: [railvigil.vercel.app](https://railvigil.vercel.app)**. Sign up with any email to open the dashboard and analyse your own photos and videos. Uploads have daily limits on the demo; see [docs/DEPLOY.md](docs/DEPLOY.md#limits-on-the-live-site).
+
 Railway land in India is lost slowly to shacks, dumped material and overgrowth, while people, vehicles and animals enter the track itself for a few seconds at a time. The first problem needs a register of places an officer can work through; the second needs a quick alert with a saved frame. RailVigil handles both, in two separate modules that share one platform.
 
 Every result is a **potential** encroachment or intrusion for an officer to review. Deciding that something is illegal needs land records, and that decision stays with the officer.
@@ -213,13 +215,18 @@ docs/               specifications, data model, evaluation, decision records
 
 ## Team
 
-Final-year project, B.Tech Computer Science and Engineering (Networks), Presidency School of Computer Science and Engineering, Presidency University, Bengaluru, 2026–27.
+Final-year project, B.Tech Computer Science and Engineering (Networks), Presidency School of Computer Science and Engineering, Presidency University, Bengaluru, 2026–27. Guide: Dr. Impa B H, Assistant Professor, CSE.
+
+**[Gurpreet Singh](https://github.com/Guru2907), team lead.** Designed the system and wrote most of the code (about 90 % of the commits on `main`):
+- the encroachment module: photo pipeline with the YOLOv8 ensemble, zone rule and severity, PostGIS site grouping, numbered reports and their review workflow;
+- the platform: FastAPI backend, accounts and sessions, the photo job queue, the React frontend, GIS map and dashboard;
+- the dataset, model training and evaluation: 561 openly licensed photographs, labelling tools, fine-tuning runs and the 66-photo blind test;
+- deployment: Vercel, an AWS EC2 server with PostgreSQL + PostGIS, nightly backups and the limits for the public demo.
 
 | Member | Area |
 |---|---|
-| Gurpreet Singh | Encroachment module, platform, dataset and evaluation |
-| Siddeshwar | Intrusion module |
-| Anam Areeba | Labelling and second-labeller agreement study |
+| [Siddeshwar](https://github.com/siddxwar04) | Intrusion module: video job queue, tracking, dwell and risk scoring, evaluation clips and zones |
+| Anam Areeba | Labelling and the second-labeller agreement study |
 
 
 ### Acknowledgements
