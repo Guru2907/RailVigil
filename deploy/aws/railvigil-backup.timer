@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the RailVigil database backup every night
+
+[Timer]
+# 02:30 India time
+OnCalendar=*-*-* 21:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
