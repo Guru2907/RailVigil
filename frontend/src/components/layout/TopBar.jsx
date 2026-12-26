@@ -106,7 +106,9 @@ function AccountMenu({ user, onLogout }) {
   );
 }
 
-const actionBase = "press inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold sm:h-9";
+// Below sm the two analyse shortcuts are hidden: both pages are in the menu
+// sheet, and with them the bar is wider than a 375 px phone.
+const actionBase = "press hidden h-10 sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold sm:h-9";
 const action = `${actionBase} border border-ink/30 text-ink hover:bg-canvas-2`;
 const actionMain = `${actionBase} bg-ink text-surface hover:bg-accent-hover`;
 // Logged out: two compact buttons that fit beside the name on a 375 px phone.
