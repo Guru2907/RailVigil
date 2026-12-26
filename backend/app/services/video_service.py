@@ -12,7 +12,7 @@ from app.core.errors import AppError, ValidationFailed, ZoneUnavailable
 from app.cv.common.zones import ZoneResolver
 from app.db.models.video import Video
 from app.db.repositories import video_repository
-from app.services import geo_service, job_queue
+from app.services import demo_limits, geo_service, job_queue
 from app.utils.file_utils import check_extension, delete_quietly, save_upload
 from app.utils.video_utils import probe_video
 from app.utils.zone_validation import parse_zone_points
@@ -52,6 +52,7 @@ def ingest_upload(
         # We only know after resolve — check again below when queuing.
         pass
 
+    demo_limits.check_video(db, uploaded_by)
     path = save_upload(upload, suffix)
     try:
         meta = probe_video(path)

@@ -24,6 +24,7 @@ from app.db.schemas.auth import (
     SignupOut,
     UserOut,
 )
+from app.services import demo_limits
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -47,6 +48,7 @@ def signup(body: SignupIn, db: Session = Depends(get_db)):
     """Creates the account if the email is free. The reply, its status and the
     work done (one password hash) are the same either way, and nobody is logged
     in: the person logs in next, so an attacker learns nothing from sign-up."""
+    demo_limits.check_signup(db)
     hashed = security.hash_password(body.password)
     if db.scalar(select(User).where(User.email == body.email)) is None:
         db.add(User(email=body.email, hashed_password=hashed, full_name=body.full_name,

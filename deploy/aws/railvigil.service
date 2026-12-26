@@ -1,0 +1,24 @@
+[Unit]
+Description=RailVigil API (one uvicorn process; see backend/app/services/job_queue.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=railvigil
+Group=railvigil
+WorkingDirectory=/opt/railvigil/backend
+EnvironmentFile=/etc/railvigil.env
+# Listens on localhost only; nginx is the one public door.
+ExecStart=/opt/railvigil/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+# The models and a video job fit in about 1.5 GB; cap it so a runaway job
+# restarts the service instead of freezing the whole server.
+MemoryMax=1800M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/railvigil
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -168,6 +168,30 @@ MAX_VIDEO_SEC = float(os.getenv("MAX_VIDEO_SEC", "600"))
 MAX_ZONE_POINTS = int(os.getenv("MAX_ZONE_POINTS", "50"))
 MAX_CAMERA_LABEL_LEN = 100
 
+# --- public demo limits --------------------------------------------------
+# Off by default. The live portfolio site turns them on (DEMO_LIMITS=true) so
+# open sign-up cannot be used to flood the server, fill its disk or run up
+# its bandwidth. See services/demo_limits.py and docs/DEPLOY.md.
+DEMO_LIMITS = os.getenv("DEMO_LIMITS", "false").lower() == "true"
+# Header the reverse proxy fills with the visitor's IP (deploy/aws/nginx.conf).
+# Empty: use the address of the connection itself.
+CLIENT_IP_HEADER = os.getenv("CLIENT_IP_HEADER", "").strip()
+# Requests per IP per minute, for the whole API and for logging in.
+RATE_API_PER_MIN = int(os.getenv("RATE_API_PER_MIN", "300"))
+RATE_LOGIN_PER_MIN = int(os.getenv("RATE_LOGIN_PER_MIN", "10"))
+# Sign-ups: per IP per hour, for the whole site per hour and per day, and in total.
+SIGNUP_PER_IP_PER_HOUR = int(os.getenv("SIGNUP_PER_IP_PER_HOUR", "3"))
+SIGNUP_PER_HOUR = int(os.getenv("SIGNUP_PER_HOUR", "20"))
+SIGNUP_PER_DAY = int(os.getenv("SIGNUP_PER_DAY", "50"))
+MAX_USERS = int(os.getenv("MAX_USERS", "300"))
+# Uploads in the last 24 hours, per account and for the whole site.
+USER_PHOTOS_PER_DAY = int(os.getenv("USER_PHOTOS_PER_DAY", "20"))
+USER_VIDEOS_PER_DAY = int(os.getenv("USER_VIDEOS_PER_DAY", "3"))
+SITE_PHOTOS_PER_DAY = int(os.getenv("SITE_PHOTOS_PER_DAY", "200"))
+SITE_VIDEOS_PER_DAY = int(os.getenv("SITE_VIDEOS_PER_DAY", "20"))
+# Uploads are refused while the storage disk has less free space than this.
+MIN_FREE_DISK_MB = int(os.getenv("MIN_FREE_DISK_MB", "2000"))
+
 # --- background processing ----------------------------------------------
 # Number of videos processed at the same time. Each worker loads its OWN
 # copy of the YOLO model (tracker state lives on the model, so sharing one
