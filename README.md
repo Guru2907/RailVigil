@@ -153,7 +153,7 @@ Frontend: `VITE_API_BASE_URL`, the API address, is read at **build** time.
 
 ## Deployment
 
-The live copy runs on Vercel (frontend), one AWS EC2 server (API and models) and Neon (PostgreSQL + PostGIS), all on free plans. [docs/DEPLOY.md](docs/DEPLOY.md) has the steps; the server files are in [deploy/aws/](deploy/aws/).
+The live copy runs on Vercel (frontend) and one AWS EC2 server (API, models and PostgreSQL + PostGIS), with a nightly database copy in Neon, all on free plans. [docs/DEPLOY.md](docs/DEPLOY.md) has the steps; the server files are in [deploy/aws/](deploy/aws/).
 
 - **One backend process** (`uvicorn app.main:app`, no `--workers`), behind nginx, which terminates HTTPS and rate-limits.
 - **Same site for both halves.** The session cookie is `SameSite=Lax`. Vercel forwards `/api/*` to the server ([frontend/vercel.json](frontend/vercel.json)), so the browser only sees one site.

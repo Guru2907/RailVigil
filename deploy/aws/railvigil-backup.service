@@ -1,0 +1,7 @@
+[Unit]
+Description=RailVigil nightly database backup (deploy/aws/backup.sh)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/railvigil/deploy/aws/backup.sh
