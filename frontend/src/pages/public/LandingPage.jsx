@@ -31,7 +31,7 @@ const RESULTS = [
 
 function Section({ title, lede, children }) {
   return (
-    <section className="border-t-2 border-rule py-14">
+    <section className="border-t-2 border-canvas-rule py-14">
       <Reveal>
         <h2 className="max-w-[24ch] text-[34px] font-bold leading-[1.05] tracking-tight">{title}</h2>
         {lede && <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-canvas-muted">{lede}</p>}
@@ -107,7 +107,7 @@ export default function LandingPage() {
             Analyse a video
           </Link>
         </div>
-        {offline && <p className="mt-4 text-sm font-semibold text-sev-critical">The backend is not running, so live figures and evidence cannot be shown.</p>}
+        {offline && <p className="mx-auto mt-4 w-fit bg-surface px-3 py-1 text-sm font-semibold text-sev-critical">The backend is not running, so live figures and evidence cannot be shown.</p>}
 
         <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 border-2 border-rule bg-surface text-left lg:grid-cols-4">
           {figures.map(([label, value]) => (
@@ -171,8 +171,8 @@ export default function LandingPage() {
           <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([title, text], i) => (
               <Reveal key={title} delay={i * 0.06}>
-                <li className="border-t border-rule pt-4">
-                  <span className="text-sm font-bold text-accent">Step {i + 1}</span>
+                <li className="border-t border-canvas-rule pt-4">
+                  <span className="text-sm font-bold text-pop">Step {i + 1}</span>
                   <h3 className="mt-1 text-lg font-bold leading-snug tracking-tight">{title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-canvas-muted">{text}</p>
                 </li>
@@ -185,7 +185,7 @@ export default function LandingPage() {
           <div className="grid gap-5 lg:grid-cols-2">
             <Reveal>
               <article className="flex h-full flex-col border-2 border-rule bg-surface p-6">
-                <ImagePlus className="h-6 w-6 text-pop" aria-hidden />
+                <ImagePlus className="h-6 w-6 text-link" aria-hidden />
                 <h3 className="mt-3 text-2xl font-bold tracking-tight">Encroachment, from photographs</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">
                   Permanent and temporary structures, vegetation, dumped material and parked vehicles on railway land. Severity comes from how much of the
@@ -203,7 +203,7 @@ export default function LandingPage() {
             </Reveal>
             <Reveal delay={0.06}>
               <article className="flex h-full flex-col border-2 border-rule bg-surface p-6">
-                <Video className="h-6 w-6 text-pop" aria-hidden />
+                <Video className="h-6 w-6 text-link" aria-hidden />
                 <h3 className="mt-3 text-2xl font-bold tracking-tight">Intrusion, from video</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">
                   People, vehicles and animals inside a track zone you draw on the video. An incident is recorded once the object has stayed in the zone,
@@ -229,7 +229,7 @@ export default function LandingPage() {
           <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {RESULTS.map(([figure, text], i) => (
               <Reveal key={figure} delay={i * 0.06}>
-                <div className="border-t border-rule pt-4">
+                <div className="border-t border-canvas-rule pt-4">
                   <dd className="text-[32px] font-bold leading-none tracking-tight">{figure}</dd>
                   <dt className="mt-2 text-[15px] leading-relaxed text-canvas-muted">{text}</dt>
                 </div>

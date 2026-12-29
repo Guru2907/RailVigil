@@ -96,7 +96,7 @@ export default function IncidentDetails() {
 
   return (
     <>
-      <Link to="/incidents" className={`${btn.ghost} -ml-3 mb-2`}>
+      <Link to="/incidents" className={`${btn.pageGhost} -ml-3 mb-2`}>
         <ArrowLeft className="h-4 w-4" aria-hidden />
         All incidents
       </Link>
@@ -116,7 +116,7 @@ export default function IncidentDetails() {
           <div className="flex items-center gap-3">
             <span className="text-sm">
               Risk <span className="tabular text-lg font-bold">{Math.round(incident.risk_score)}</span>
-              <span className="text-muted"> of 100</span>
+              <span className="text-canvas-muted"> of 100</span>
             </span>
             <SeverityBadge value={incident.severity} />
           </div>

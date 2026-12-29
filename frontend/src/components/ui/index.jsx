@@ -17,23 +17,28 @@ const btnBase =
 
 export const btn = {
   // The one main action of a view
-  primary: `${btnBase} bg-pop text-ink hover:bg-pop-hover`,
+  primary: `${btnBase} bg-pop text-pop-ink ring-1 ring-inset ring-rule hover:bg-pop-hover`,
   // Any other action
   secondary: `${btnBase} border border-rule bg-surface text-ink hover:bg-canvas-2`,
   // Same look as secondary; kept so existing callers on the page background work
   outline: `${btnBase} border border-rule bg-surface text-ink hover:bg-canvas-2`,
   // Low-emphasis action inside dense areas
   ghost: `${btnBase} text-muted hover:bg-canvas-2 hover:text-ink`,
+  // Low-emphasis action placed directly on the green page
+  pageGhost: `${btnBase} text-canvas-muted hover:bg-accent-hover hover:text-canvas-ink`,
   small: "h-8 px-3 text-xs",
 };
 
 export const inputClass =
-  "h-10 w-full rounded-sm border border-rule/50 bg-paper px-3 text-sm text-ink placeholder:text-muted/80 outline-none transition-colors focus:border-accent";
+  "h-10 w-full rounded-sm border border-rule/50 bg-paper px-3 text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-accent";
 
 export const selectClass =
   "h-10 rounded-sm border border-rule/50 bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent";
 
-export const linkClass = "font-medium text-ink underline decoration-pop decoration-2 underline-offset-4 hover:text-pop-hover";
+export const linkClass = "font-medium text-link underline decoration-link decoration-2 underline-offset-4 hover:text-accent";
+
+// The same link placed directly on the green page
+export const pageLinkClass = "font-medium text-canvas-ink underline decoration-pop decoration-2 underline-offset-4 hover:text-pop";
 
 export function Card({ title, subtitle, action, children, className = "", bodyClass = "p-6" }) {
   return (
@@ -111,7 +116,7 @@ export function EmptyState({ icon: Icon, title, children, action }) {
 
 export function ErrorBanner({ children }) {
   return (
-    <div role="alert" className="mb-6 flex items-start gap-3 rounded-sm border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-sev-critical">
+    <div role="alert" className="mb-6 flex items-start gap-3 rounded-sm border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-sev-critical">
       <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <div className="min-w-0">{children}</div>
     </div>
@@ -154,7 +159,7 @@ export function Segmented({ options, value, onChange, label }) {
             aria-pressed={active}
             onClick={() => onChange(key)}
             className={`press h-9 px-3.5 text-sm font-semibold ${
-              active ? "bg-ink text-surface" : "text-ink hover:bg-canvas-2"
+              active ? "bg-accent text-accent-ink" : "text-ink hover:bg-canvas-2"
             }`}
           >
             {text}

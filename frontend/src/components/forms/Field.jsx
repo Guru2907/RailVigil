@@ -69,7 +69,7 @@ export const ErrorSummary = forwardRef(function ErrorSummary({ errors, labels, i
   const entries = Object.entries(errors).filter(([, message]) => message);
   if (!entries.length) return null;
   return (
-    <div ref={ref} tabIndex={-1} role="alert" className="mb-6 rounded-sm border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink outline-none focus:ring-2 focus:ring-danger/40">
+    <div ref={ref} tabIndex={-1} role="alert" className="mb-6 rounded-sm border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-ink outline-none focus:ring-2 focus:ring-danger/40">
       <p className="font-semibold text-sev-critical">
         {entries.length === 1 ? "One field needs attention" : `${entries.length} fields need attention`}
       </p>
@@ -97,8 +97,8 @@ export const ErrorSummary = forwardRef(function ErrorSummary({ errors, labels, i
 export function Notice({ children, tone = "info" }) {
   const tones = {
     info: "border-rule/30 bg-canvas-2 text-ink",
-    warning: "border-sev-high/40 bg-sev-high/10 text-ink",
-    success: "border-sev-low/40 bg-sev-low/10 text-ink",
+    warning: "border-sev-high/40 bg-warning-soft text-ink",
+    success: "border-sev-low/40 bg-success-soft text-ink",
   };
   return (
     <div role="status" className={`mb-6 rounded-sm border px-4 py-3 text-sm ${tones[tone]}`}>

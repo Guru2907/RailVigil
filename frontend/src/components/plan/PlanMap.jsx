@@ -12,13 +12,13 @@ import { SEVERITIES, SEVERITY_COLOR, SEVERITY_LABEL, normaliseSeverity } from ".
 //   others:  [{ id, lat, lon }]   sites in the register that are not on this sheet
 //   focusId: the site the reader chose (the plan moves in on it); null shows the whole listed set
 
-const INK = "#111111";
+const INK = "var(--color-ink)";
 const SITE_ZOOM = 16;
 const SITE_RADIUS_M = 25; // findings of one kind within 25 m form a site
 const FAN_PX = 34; // how far a fanned mark sits from its true position
 const NEAR_PX = 22; // marks closer than this on screen would hide each other
 const LOCAL_KM = 50; // a sheet shows one locality; listed sites further away are named, not squeezed in
-const SURFACE = "#FAF7F0";
+const SURFACE = "var(--color-surface)";
 
 // Recorded positions, compared as stored (5 decimals is about a metre).
 const spot = (m) => `${m.lat.toFixed(5)},${m.lon.toFixed(5)}`;
@@ -126,17 +126,17 @@ function OthersInView({ others, onCount, refresh }) {
   return null;
 }
 
-function Legend({ present, shared, away, othersInView, className = "" }) {
+function Legend({ present, shared, away, othersInView, muted = "text-muted", className = "" }) {
   return (
     <div className={className}>
       {present.map((s) => (
         <span key={s} className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full" style={{ background: SEVERITY_COLOR[s], boxShadow: `0 0 0 1px ${INK}` }} aria-hidden />
+          <span className="h-3 w-3 rounded-full" style={{ background: SEVERITY_COLOR[s], boxShadow: `0 0 0 1px currentColor` }} aria-hidden />
           {SEVERITY_LABEL[s]} site
         </span>
       ))}
       <span className="flex items-center gap-2">
-        <span className="h-0 w-3 border-t-[3px] border-ink" aria-hidden />
+        <span className="h-0 w-3 border-t-[3px] border-current" aria-hidden />
         Railway track
       </span>
       {othersInView > 0 && (
@@ -145,9 +145,9 @@ function Legend({ present, shared, away, othersInView, className = "" }) {
           Site on another sheet
         </span>
       )}
-      {shared > 1 && <span className="text-muted">{shared} listed sites share a recorded position with another; leaders show where.</span>}
+      {shared > 1 && <span className={muted}>{shared} listed sites share a recorded position with another; leaders show where.</span>}
       {away > 0 && (
-        <span className="text-muted">
+        <span className={muted}>
           {away} listed {away === 1 ? "site lies" : "sites lie"} more than {LOCAL_KM} km from here. Choose a row to move there.
         </span>
       )}
@@ -184,7 +184,7 @@ export default function PlanMap({ marks, others = [], selectedId, focusId, onSel
 
   return (
     <div>
-      <div className={`relative border-2 border-rule ${className}`}>
+      <div className={`relative border-2 ${compact ? "border-rule" : "border-canvas-rule"} ${className}`}>
         <MapContainer center={[22.5, 79]} zoom={4} className="rv-plan h-full w-full" scrollWheelZoom={false} attributionControl={false} aria-label="Plan of the listed sites">
           <AttributionControl prefix={false} />
           <TileLayer {...PLAN_BASE} attribution="&copy; Esri, &copy; OpenStreetMap" className="rv-plan-base" opacity={0.45} maxNativeZoom={PLAN_BASE.maxZoom} maxZoom={18} />
@@ -242,9 +242,9 @@ export default function PlanMap({ marks, others = [], selectedId, focusId, onSel
       </div>
 
       {/* Small screens: the legend as a strip under the plan, so marks never rely on colour alone. */}
-      <Legend present={present} shared={shared} away={away} othersInView={othersInView} className={`flex flex-wrap gap-x-4 gap-y-1 text-xs ${compact ? "border-t border-line px-5 py-2" : "mt-2 sm:hidden"}`} />
+      <Legend present={present} shared={shared} away={away} othersInView={othersInView} muted={compact ? "text-muted" : "text-canvas-muted"} className={`flex flex-wrap gap-x-4 gap-y-1 text-xs ${compact ? "border-t border-line px-5 py-2" : "mt-2 sm:hidden"}`} />
       {unplotted > 0 && marks.length > 0 && (
-        <p className="mt-2 text-xs text-muted">
+        <p className={`mt-2 text-xs ${compact ? "text-muted" : "text-canvas-muted"}`}>
           {unplotted} listed {unplotted === 1 ? "site has" : "sites have"} no recorded position and {unplotted === 1 ? "is" : "are"} not on the plan.
         </p>
       )}

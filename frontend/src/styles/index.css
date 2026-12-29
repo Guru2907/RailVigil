@@ -1,49 +1,58 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Design tokens: the Land Plan. A survey sheet: paper ground, sheets ruled in
-   ink black for the shell, burnt orange as the one accent colour, pink
-   wash for railway land.
+   Design tokens: the railway livery. A deep green page, cream sheets on it,
+   signal yellow as the one accent colour, pink wash for railway land.
 
-   canvas*   : the paper, and text placed directly on it
-   surface*  : sheets (cards, panels, tables) with `ink` / `muted` / `line`
+   Text comes in two sets, because the page is dark and the sheets are light:
+   canvas*   : the green page, and text, outlines and dividers placed directly on it
+   surface*  : cream sheets (cards, panels, tables, the bar) with `ink` / `muted` / `line`
+   canvas-2  : the darker cream band: the public footer, hover fills, bar tracks. Takes `ink`.
    paper     : fields and inset areas inside a sheet
-   rule      : the ink border of a sheet (stronger than `line`, the hairline)
-   accent    : ink black: the top bar, icons, focus
-   pop       : burnt orange, the accent colour: primary actions, link underlines, counts
-               on the bar, the key words of a headline. Fills, rules and large
-               type only; small text stays ink so it stays readable.
+   rule      : the strong outline of a sheet (stronger than `line`, the hairline)
+   accent    : the livery green as a fill on cream: dark buttons, the current page
+   pop       : signal yellow: primary actions, and key words on the green page.
+               Never text on cream (1.5:1); use `link` there.
+   link      : links, icons and progress on cream
    wash      : railway land and the current selection, nothing else
    sev-*     : risk only: critical red, high amber, medium blue, low green
+   *-soft    : solid tints for messages, readable on the page and on a sheet
    info      : the intrusion layer on maps, neutral status
    ------------------------------------------------------------------------ */
 @theme {
-  --color-canvas: #f3eee3;
-  --color-canvas-2: #e8e1d2;
-  --color-canvas-ink: #111111;
-  --color-canvas-muted: #5f5a4f;
-  --color-canvas-line: #d2cabb;
+  --color-canvas: #0f3d2e;
+  --color-canvas-2: #e9e1cb;
+  --color-canvas-ink: #f7f2e3;
+  --color-canvas-muted: #bfd2c5;
+  --color-canvas-line: #2c5a48;
+  --color-canvas-rule: #f7f2e3;
 
-  --color-surface: #faf7f0;
-  --color-surface-2: #f3eee3;
+  --color-surface: #f7f2e3;
+  --color-surface-2: #e9e1cb;
   --color-paper: #fffdf9;
-  --color-ink: #111111;
-  --color-muted: #5f5a4f;
-  --color-line: #d2cabb;
-  --color-rule: #111111;
+  --color-ink: #10231b;
+  --color-muted: #4f5f56;
+  --color-line: #d6cdb4;
+  --color-rule: #10231b;
 
-  --color-accent: #111111;
-  --color-accent-hover: #2a2a2a;
-  --color-pop: #d9541e;
-  --color-pop-hover: #bf4513;
-  --color-accent-ink: #ffffff;
+  --color-accent: #0f3d2e;
+  --color-accent-hover: #1b5743;
+  --color-accent-ink: #f7f2e3;
+  --color-pop: #f5c400;
+  --color-pop-hover: #ddb000;
+  --color-pop-ink: #111111;
+  --color-link: #0b6b3a;
 
   --color-wash: #f1d2ce;
   --color-wash-edge: #b8321f;
 
   --color-danger: #b8321f;
-  --color-signal: #111111;
-  --color-info: #111111;
+  --color-danger-soft: #f1dfcf;
+  --color-warning-soft: #ede3cc;
+  --color-success-soft: #e3e4d3;
+  --color-signal: #10231b;
+  --color-info: #10231b;
+  --color-shade: rgb(8 28 20 / 0.45);
 
   --color-sev-critical: #b8321f;
   --color-sev-high: #955a00;
@@ -61,7 +70,8 @@
 html {
   background: var(--color-canvas);
   color-scheme: light;
-  scrollbar-color: var(--color-line) transparent;
+  scrollbar-color: var(--color-canvas-muted) transparent;
+  accent-color: var(--color-link);
 }
 
 body {
@@ -73,14 +83,35 @@ body {
 }
 
 ::selection {
-  background: rgb(217 84 30 / 0.3);
-  color: var(--color-ink);
+  background: var(--color-pop);
+  color: var(--color-pop-ink);
 }
 
-/* Keyboard focus is always visible. */
+/* A sheet always carries dark text, whatever the page around it uses. In the
+   base layer, so any text-* utility still wins. */
+@layer base {
+  .bg-surface {
+    color: var(--color-ink);
+    scrollbar-color: var(--color-muted) transparent;
+  }
+}
+
+/* Keyboard focus is always visible: yellow on the green page, green on cream. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-pop);
   outline-offset: 2px;
+}
+:where(.bg-surface, .bg-canvas-2, .rv-plan) :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* On paper the page is white, not green. */
+@media print {
+  html,
+  body,
+  .bg-canvas {
+    background: white;
+  }
 }
 
 select option {
@@ -107,7 +138,7 @@ select option {
 
 /* Skeleton loader: a slow sweep, no layout movement. */
 .skeleton {
-  background: linear-gradient(90deg, var(--color-canvas-2) 25%, var(--color-canvas-line) 50%, var(--color-canvas-2) 75%);
+  background: linear-gradient(90deg, var(--color-canvas-2) 25%, var(--color-line) 50%, var(--color-canvas-2) 75%);
   background-size: 200% 100%;
   animation: rv-skeleton 1.4s linear infinite;
   border-radius: 2px;
@@ -218,7 +249,7 @@ h3 {
   }
 }
 .rv-plan .leaflet-control-attribution {
-  background: rgb(250 247 240 / 0.9);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
   color: var(--color-muted);
   font-size: 12px;
 }

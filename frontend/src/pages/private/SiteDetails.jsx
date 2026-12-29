@@ -113,7 +113,7 @@ export default function SiteDetails() {
 
   return (
     <>
-      <Link to="/sites" className={`${btn.ghost} -ml-3 mb-2`}>
+      <Link to="/sites" className={`${btn.pageGhost} -ml-3 mb-2`}>
         <ArrowLeft className="h-4 w-4" aria-hidden />
         All sites
       </Link>
