@@ -79,13 +79,13 @@ function AccountMenu({ user, onLogout }) {
         aria-label={`Account: ${user.full_name}`}
         className="press flex h-10 items-center gap-1.5 rounded-full pl-1 pr-2 hover:bg-canvas-2"
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-xs font-bold text-surface" aria-hidden>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-xs font-bold text-accent-ink" aria-hidden>
           {initials(user.full_name)}
         </span>
         <ChevronDown className={`h-4 w-4 text-muted transition-transform duration-150 ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
       {open && (
-        <div className="absolute right-0 top-12 z-[1100] w-64 rounded-xl border border-line bg-surface p-1.5 shadow-[0_10px_30px_-12px_rgb(17_17_17/0.4)]">
+        <div className="absolute right-0 top-12 z-[1100] w-64 rounded-xl border border-line bg-surface p-1.5 shadow-[0_10px_30px_-12px_var(--color-shade)]">
           <div className="border-b border-line px-3 pb-2.5 pt-2">
             <p className="truncate text-sm font-semibold text-ink">{user.full_name}</p>
             <p className="truncate text-xs text-muted">{user.email}</p>
@@ -110,7 +110,7 @@ function AccountMenu({ user, onLogout }) {
 // sheet, and with them the bar is wider than a 375 px phone.
 const actionBase = "press hidden h-10 sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold sm:h-9";
 const action = `${actionBase} border border-ink/30 text-ink hover:bg-canvas-2`;
-const actionMain = `${actionBase} bg-ink text-surface hover:bg-accent-hover`;
+const actionMain = `${actionBase} bg-accent text-accent-ink hover:bg-accent-hover`;
 // Logged out: two compact buttons that fit beside the name on a 375 px phone.
 const entryBase = "press inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold sm:h-9 sm:px-4";
 
@@ -136,7 +136,7 @@ export default function TopBar() {
 
   return (
     <header className="sticky top-0 z-[1000] px-3 pt-3 md:px-8 print:hidden">
-      <div className="mx-auto max-w-[1376px] rounded-2xl border border-line bg-surface/95 text-ink shadow-[0_6px_24px_-12px_rgb(17_17_17/0.35)] backdrop-blur">
+      <div className="mx-auto max-w-[1376px] rounded-2xl border border-line bg-surface text-ink shadow-[0_6px_24px_-12px_var(--color-shade)]">
       <div className="flex h-16 items-stretch gap-1 px-4 md:px-5">
         <Link to="/" className="mr-4 flex items-center gap-2.5 self-center" aria-label="RailVigil home">
           <Seal size="h-9 w-9" />
@@ -160,7 +160,7 @@ export default function TopBar() {
                     to={to}
                     className={({ isActive }) =>
                       `flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[14.5px] transition-colors ${
-                        isActive ? "bg-ink font-semibold text-surface" : "font-medium text-ink hover:bg-canvas-2"
+                        isActive ? "bg-accent font-semibold text-accent-ink" : "font-medium text-ink hover:bg-canvas-2"
                       }`
                     }
                   >
@@ -168,7 +168,7 @@ export default function TopBar() {
                       <>
                         {label}
                         {counts[to] != null && (
-                          <span className={`tabular rounded-sm px-1.5 text-xs font-semibold leading-5 ${isActive ? "bg-pop text-ink" : "bg-canvas-2 text-ink"}`}>
+                          <span className={`tabular rounded-sm px-1.5 text-xs font-semibold leading-5 ${isActive ? "bg-pop text-pop-ink" : "bg-canvas-2 text-ink"}`}>
                             {counts[to]}
                           </span>
                         )}
@@ -202,7 +202,7 @@ export default function TopBar() {
                 <LogIn className="hidden h-4 w-4 sm:block" aria-hidden />
                 Log in
               </Link>
-              <Link to="/signup" className={`${entryBase} bg-ink text-surface hover:bg-accent-hover`}>
+              <Link to="/signup" className={`${entryBase} bg-accent text-accent-ink hover:bg-accent-hover`}>
                 <UserPlus className="hidden h-4 w-4 sm:block" aria-hidden />
                 Sign up
               </Link>
@@ -234,7 +234,7 @@ export default function TopBar() {
                   to={to}
                   className={({ isActive }) =>
                     `flex h-11 items-center gap-3 rounded-full px-3 text-[15px] ${
-                      isActive ? "bg-ink font-semibold text-surface" : "font-medium text-ink hover:bg-canvas-2"
+                      isActive ? "bg-accent font-semibold text-accent-ink" : "font-medium text-ink hover:bg-canvas-2"
                     }`
                   }
                 >
@@ -249,7 +249,7 @@ export default function TopBar() {
             <NavLink
               to="/profile"
               className={({ isActive }) =>
-                `flex h-11 items-center gap-3 rounded-full px-3 text-[15px] ${isActive ? "bg-ink font-semibold text-surface" : "font-medium text-ink hover:bg-canvas-2"}`
+                `flex h-11 items-center gap-3 rounded-full px-3 text-[15px] ${isActive ? "bg-accent font-semibold text-accent-ink" : "font-medium text-ink hover:bg-canvas-2"}`
               }
             >
               <UserRound className="h-[18px] w-[18px]" aria-hidden />

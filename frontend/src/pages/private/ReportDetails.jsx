@@ -52,7 +52,7 @@ export default function ReportDetails() {
   return (
     <div className="mx-auto max-w-[880px]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link to="/reports" className={`${btn.ghost} -ml-3`}>
+        <Link to="/reports" className={`${btn.pageGhost} -ml-3`}>
           <ArrowLeft className="h-4 w-4" aria-hidden />
           All reports
         </Link>

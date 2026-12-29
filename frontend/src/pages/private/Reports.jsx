@@ -145,7 +145,7 @@ export default function Reports() {
                         )}
                       </td>
                       <td className={`${cellClass} text-muted`}>{formatDateTime(r.created_at)}</td>
-                      <td className={`${cellClass} text-right text-sm font-semibold text-accent`}>Open sheet</td>
+                      <td className={`${cellClass} text-right text-sm font-semibold text-link`}>Open sheet</td>
                     </tr>
                   ))
                 )}

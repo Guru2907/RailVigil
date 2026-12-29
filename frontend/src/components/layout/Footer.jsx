@@ -4,12 +4,12 @@ import { Seal } from "./Seal.jsx";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-canvas-line bg-canvas-2 text-sm text-canvas-muted">
+    <footer className="mt-16 border-t border-line bg-canvas-2 text-sm text-muted">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-6">
         <div>
           <div className="flex items-center gap-3">
             <Seal size="h-9 w-9" />
-            <span className="font-semibold text-canvas-ink">RailVigil</span>
+            <span className="font-semibold text-ink">RailVigil</span>
           </div>
           <p className="mt-4 max-w-sm leading-relaxed">
             AI-assisted monitoring of railway right-of-way for physical encroachment and track-zone intrusion.
@@ -17,13 +17,13 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h2 className="mb-3 font-mono text-[11px] text-canvas-ink">Services</h2>
+          <h2 className="mb-3 font-mono text-[11px] text-ink">Services</h2>
           <ul className="space-y-2">
             {menu
               .flatMap((g) => g.items)
               .map(({ to, label }) => (
                 <li key={to}>
-                  <Link to={to} className="hover:text-canvas-ink">
+                  <Link to={to} className="hover:text-ink">
                     {label}
                   </Link>
                 </li>
@@ -31,7 +31,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="mb-3 font-mono text-[11px] text-canvas-ink">Data &amp; credits</h2>
+          <h2 className="mb-3 font-mono text-[11px] text-ink">Data &amp; credits</h2>
           <ul className="space-y-2">
             <li>Detection: Ultralytics YOLOv8, YOLO-World</li>
             <li>Tracking: ByteTrack</li>
@@ -41,7 +41,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-canvas-line">
+      <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs md:flex-row md:justify-between md:px-6">
           <span>© {new Date().getFullYear()} RailVigil project team · Prototype v2</span>
           <span>Academic project.</span>

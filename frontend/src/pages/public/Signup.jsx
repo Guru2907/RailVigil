@@ -5,7 +5,7 @@ import { signup } from "../../api/auth.js";
 import { useAuth } from "../../auth/context.js";
 import { checkEmail, checkNewPassword, checkRequired, onLeave, PASSWORD_MIN, safeNext } from "../../auth/validation.js";
 import { ErrorSummary, PasswordField, TextField } from "../../components/forms/Field.jsx";
-import { btn, ErrorBanner, linkClass } from "../../components/ui/index.jsx";
+import { btn, ErrorBanner, pageLinkClass } from "../../components/ui/index.jsx";
 import { errorMessage, fieldErrors } from "../../utils/apiErrors.js";
 import { AuthShell } from "./Login.jsx";
 
@@ -88,7 +88,7 @@ export default function Signup() {
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className={linkClass}>
+          <Link to="/login" className={pageLinkClass}>
             Log in
           </Link>
         </>

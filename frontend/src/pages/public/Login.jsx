@@ -4,7 +4,7 @@ import { LogIn } from "lucide-react";
 import { useAuth } from "../../auth/context.js";
 import { checkEmail, checkRequired, onLeave, safeNext } from "../../auth/validation.js";
 import { ErrorSummary, Notice, PasswordField, TextField } from "../../components/forms/Field.jsx";
-import { btn, ErrorBanner, linkClass } from "../../components/ui/index.jsx";
+import { btn, ErrorBanner, pageLinkClass } from "../../components/ui/index.jsx";
 import { errorMessage } from "../../utils/apiErrors.js";
 
 const REASONS = {
@@ -90,7 +90,7 @@ export default function Login() {
       footer={
         <>
           New to RailVigil?{" "}
-          <Link to={`/signup${params.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`} className={linkClass}>
+          <Link to={`/signup${params.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`} className={pageLinkClass}>
             Create an account
           </Link>
         </>

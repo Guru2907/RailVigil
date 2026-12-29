@@ -32,7 +32,7 @@ function Sheet({ title, aside, children, className = "" }) {
 
 function More({ to, children }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
+    <Link to={to} className="inline-flex items-center gap-1 text-xs font-semibold text-link hover:underline">
       {children}
       <ArrowRight className="h-3.5 w-3.5" aria-hidden />
     </Link>
